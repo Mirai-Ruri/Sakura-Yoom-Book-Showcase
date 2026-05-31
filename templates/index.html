@@ -1,0 +1,92 @@
+{% extends 'components/base.html' %}
+
+{% block title %}Index{% endblock %}
+
+{% block body %}
+
+<div class="book-showcase">
+
+    <h2>BOOKS SHOWCASE</h2>
+
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <div class="book-card" data-bs-toggle="modal" data-bs-target="#exampleModal{{book.id}}">
+            {% if book.image_supabase %}
+            <img src="https://{{ SUPABASE_PROJECT_REF }}.supabase.co/storage/v1/object/public/{{ SUPABASE_BUCKET }}/{{ post.image_supabase }}"
+                alt="{{ book.title }}">
+            {% endif %}
+
+            <div class="book-content">
+
+                <span class="genre">
+                    {{ book.genre }}
+                </span>
+
+                <h3>{{ book.title }}</h3>
+
+                <p>
+                    {{ book.synopsis|truncatewords:12 }}
+                </p>
+
+                <a href="{{ book.wattpad_link }}" target="_blank" class="read-btn">
+                    READ ON WATTPAD
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- Modal -->
+{% for book in books %}
+<div class="modal fade" id="exampleModal{{book.id}}" tabindex="-1" aria-labelledby="exampleModalLabel{{book.id}}"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">{{book.title}}</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="card mb-5">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="{{ book.image.url }}" class="img-fluid rounded-start" alt="{{book.title}}">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <p class="card-text">Status: {{book.status}}</p>
+                            <p class="card-text">Tags: {{taggit.manager.tags}}</p>
+                            <p class="card-text">{{book.synopsis}}</p>
+
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endfor %}
+
+
+
+
+
+
+
+
+{% endblock %}
