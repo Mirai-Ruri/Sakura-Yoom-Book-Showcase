@@ -63,12 +63,19 @@
             <div class="card mb-5">
                 <div class="row g-0">
                     <div class="col-md-4">
-                        <img src="https://{{ SUPABASE_PROJECT_REF }}.supabase.co/storage/v1/object/public/{{ SUPABASE_BUCKET }}/{{ book.image_supabase }}" class="img-fluid rounded-start" alt="{{book.title}}">
+                        <img src="https://{{ SUPABASE_PROJECT_REF }}.supabase.co/storage/v1/object/public/{{ SUPABASE_BUCKET }}/{{ book.image_supabase }}"
+                            class="img-fluid rounded-start" alt="{{book.title}}">
                     </div>
                     <div class="col-md-8">
                         <div class="card-body">
+
                             <p class="card-text">Status: {{book.status}}</p>
-                            <p class="card-text">Tags: {{taggit.manager.tags}}</p>
+                            <p class="card-text">Tags:
+                                {% for tag in book.tags.all %}
+                                {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                No tags
+                                {% endfor %}</p>
                             <p class="card-text">{{book.synopsis}}</p>
 
                             </p>
